@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Finnish Document Intelligence</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="bar">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">§</div>
+          Finnish Document Intelligence
+        </div>
+        <span class="quiet" id="status" role="status">Starting…</span>
+        <button hidden id="stop">Stop</button>
+        <button hidden id="lang">FI</button>
+      </div>
+    </header>
+    <main class="stack">
+      <div class="between">
+        <div>
+          <div class="label" data-fi="Lähteisiin perustuva haku">Evidence reader</div>
+          <h1 data-fi="Mikä muuttui?">What changed?</h1>
+        </div>
+        <div class="row">
+          <button id="source" data-fi="Valitse asiakirjat">Choose documents</button>
+          <button id="export" data-fi="Vie JSON ↓" disabled>Export JSON ↓</button>
+        </div>
+      </div>
+      <section class="panel stack">
+        <p id="demo" class="pill" hidden data-fi="Kuvitteelliset harjoitusasiakirjat · Ei viranomaisohje">Fictional practice documents · For demonstration only</p>
+        <div id="editions" class="row"></div>
+        <form class="row" id="search">
+          <input
+            required
+            type="search"
+            aria-label="Question in Finnish"
+            id="question"
+            class="grow"
+            lang="fi"
+          />
+          <button class="primary" data-fi="Hae vastaukset">Find answers</button>
+        </form>
+        <div class="between">
+          <div id="examples" class="row"></div>
+          <label class="minor">
+            <input id="lsa" type="checkbox" />
+            <span data-fi="Semanttinen haku · LSA">Semantic ranking · LSA</span>
+          </label>
+        </div>
+      </section>
+      <nav class="row">
+        <button id="answers" data-fi="Otteet" class="selected">Answer passages</button>
+        <button id="compare" data-fi="Vertaa versioita">Compare editions</button>
+        <span class="minor" id="method"></span>
+      </nav>
+      <section id="results" class="stack" aria-live="polite"></section>
+      <div class="scope stack">
+        <p
+          data-fi="Esimerkki koskee Keski-Suomen hyvinvointialueen vuosien 2023 ja 2025 asiakirjoja. Soveltamisala vaihtelee. Puuttuva kohta ei osoita palvelun päättymistä. Tarkista alkuperäiset sivut."
+        >
+          The example compares historical Central Finland documents from 2023 and 2025. Their scopes
+          differ. An omitted clause alone cannot establish that a service ended. Check the original
+          pages.
+        </p>
+        <p id="notes" class="minor"></p>
+      </div>
+      <dialog id="viewer">
+        <div class="between">
+          <h2 id="pageTitle"></h2>
+          <button class="close" data-fi="Sulje ×">Close ×</button>
+        </div>
+        <p class="minor" id="match"></p>
+        <img id="image" alt="PDF" />
+        <details>
+          <summary data-fi="Sivun teksti">Page text</summary>
+          <p id="text"></p>
+        </details>
+      </dialog>
+      <dialog id="files">
+        <div class="between">
+          <h2 data-fi="Paikalliset lähteet">Local documents</h2>
+          <button class="close" data-fi="Sulje ×">Close ×</button>
+        </div>
+        <form id="selectfiles" class="stack">
+          <label>
+            <span data-fi="Aiempi PDF">Earlier PDF</span>
+            <input id="old" />
+          </label>
+          <label>
+            <span data-fi="Uudempi PDF">Later PDF</span>
+            <input id="new" />
+          </label>
+          <div class="label" data-fi="Tai">Or</div>
+          <label>
+            <span data-fi="Yksittäinen PDF tai kansio">Single PDF or folder</span>
+            <input id="path" />
+          </label>
+          <p
+            class="minor"
+            data-fi="Anna paikalliset tiedostopolut tai jätä kaikki kentät tyhjiksi käyttääksesi esimerkkiä."
+          >
+            Enter local paths or leave all fields blank to use the example.
+          </p>
+          <button class="primary" data-fi="Käytä valintaa">Apply selection</button>
+        </form>
+      </dialog>
+    </main>
+    <div id="error" class="note between" role="alert" hidden>
+      <span class="grow" id="message"></span>
+      <button id="dismiss">OK</button>
+    </div>
+    <script src="/shared.js"></script>
+    <script src="/ui.js"></script>
+  </body>
+</html>

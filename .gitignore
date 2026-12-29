@@ -1,0 +1,13 @@
+.env
+.env.*
+__pycache__/
+.pytest_cache/
+.venv/
+.ruff_cache/
+*.pyc
+extracted_paragraphs.txt
+processed_paragraphs.txt
+
+/.example-data/
+/outputs/
+/models/

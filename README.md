@@ -1,3 +1,17 @@
+# Finnish Document Intelligence
+
+Find cited answers in Finnish PDFs, compare dated editions, and confirm the wording on highlighted original pages. The new entry points require no API key. The 2023 instructions below the local preview in README are historical.
+
+[Start with the current release](STUDIO.md#first-run-from-github) · [Validation](STUDIO.md#evidence-and-limits) · [Plan](PLAN.md)
+
+![Preview](docs/preview.png)
+
+---
+
+## Historical documentation
+
+The material below describes the original project. Use [the current guide](STUDIO.md) for the local edition.
+
 
 # RAG Solution for Document Processing
 ## Version: 1.0 - 2023-12-04

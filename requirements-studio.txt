@@ -1,0 +1,6 @@
+PyMuPDF==1.22.3
+# Optional LSA and full test suite
+numpy==1.23.5
+scipy==1.10.0
+scikit-learn==1.2.1
+threadpoolctl
